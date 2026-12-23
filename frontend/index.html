@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PremiumCollect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-container">
+        <div class="login-box">
+            <h2>PremiumCollect</h2>
+            <form id="login-form">
+                <label for="login-email">Email</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Enter your email"
+                    required
+                >
+                <label for="login-password">Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    required
+                >
+                <button type="submit">Login</button>
+                <p id="login-message"></p>
+            </form>
+        </div>
+    </div>
+    <div class="sidebar" style="display:none;">
+        <h2>PremiumCollect</h2>
+        <nav>
+            <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+            <a href="#" onclick="showSection('policyholders')">Policy Holders</a>
+            <a href="#" onclick="showSection('payments')">Payments</a>
+            <a href="#" onclick="showSection('installments')">Installments</a>
+            <a href="#" id="reports-nav" onclick="showSection('reports')">Reports</a>
+        </nav>
+    </div>
+    <div class="main-content" style="display:none;">
+        <div class="topbar">
+            <h2 id="page-title">Dashboard</h2>
+            <div class="profile">
+                <span id="logged-in-user">User</span>
+                <button type="button" id="logout-btn">Logout</button>
+            </div>
+        </div>
+        <div id="dashboard" class="page-section">
+            <p>Welcome to PremiumCollect!</p>
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Total Policy Holders</h3>
+                    <h2 id="total-policyholders">0</h2>
+                </div>
+                <div class="card">
+                    <h3>Premiums Collected</h3>
+                    <h2 id="total-premium">₹0</h2>
+                </div>
+                <div class="card">
+                    <h3>Pending Payments</h3>
+                    <h2 id="pending-payments">₹0</h2>
+                </div>
+            </div>
+            <div class="table-section">
+                <h2>Recent Policy Holders</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Policy ID</th>
+                            <th>Name</th>
+                            <th>Policy Type</th>
+                            <th>Premium</th>
+                            <th>Installments</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-policy-table"></tbody>
+                </table>
+            </div>
+        </div>
+        <div id="policyholders" class="page-section" style="display: none;">
+                <h2>Manage your policy holders here.</h2>
+                <form id="policy-form">
+                    <label>Policy Number</label>
+                    <input type="text" id="policyId" placeholder="Enter policy number (e.g. PC1002)" required>
+                    <label>Customer Name</label>
+                    <input type="text" id="customerName" placeholder="Enter customer name" required>
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Enter email address"
+                            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                            title="Please enter a valid email address, such as user@gmail.com." required/>
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}"
+                            title="Please enter exactly 10 digits." maxlength="10" required/>
+                    <label>Policy Type</label>
+                    <select id="policyType" required>
+                        <option value="">Select policy type</option>
+                        <option value="Life Insurance">Life Insurance</option>
+                        <option value="Health Insurance">Health Insurance</option>
+                        <option value="Vehicle Insurance">Vehicle Insurance</option>
+                    </select>
+                    <label>Premium Amount</label>
+                    <input type="number" id="premium" placeholder="Enter premium amount" min="1" step="0.01" required/>
+                    <label for="installmentCount">Number of Installments</label>
+                    <select id="installmentCount" required>
+                        <option value="">Select Installments</option>
+                        <option value="1">1 - Full Payment</option>
+                        <option value="2">2 Installments</option>
+                        <option value="4">4 Installments</option>
+                        <option value="6">6 Installments</option>
+                        <option value="12">12 Installments</option>
+                    </select>
+                    <label for="firstDueDate">First Installment Due Date</label>
+                    <input type="date" id="firstDueDate" required>
+                    <button type="submit">Add Policy Holder</button>
+                </form>
+                <div class="table-section">
+                    <div class="search-box">
+                        <input type="text" id="searchPolicy"  placeholder="Search by Policy ID or Customer Name..."/>
+                    </div>
+                    <h2>All Policy Holders</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Policy ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Policy Type</th>
+                                <th>Premium</th>
+                                <th>Installments</th>
+                                <th>First Due Date</th>
+                                <th id="action-header">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="policy-table-body"> </tbody>
+                    </table>
+                </div>
+        </div>
+        <div id="payments" class="page-section" style="display: none;">
+            <h2>Record Premium Payment</h2>
+            <form id="payment-form">
+                <label>Policy Holder</label>
+                <select id="payment-policy" required>
+                    <option value="">Select Policy Holder</option>
+                </select>
+                <label>Payment Amount</label>
+                <input type="number" id="payment-amount"
+                       placeholder="Enter amount" min="1" required>
+                <label>Payment Date</label>
+                <input type="date" id="payment-date" required>
+                <label>Payment Method</label>
+                <select id="payment-method">
+                    <option value="">Select Payment Method</option>
+                    <option value="upi">UPI</option>
+                    <option value="card">Card</option>
+                    <option value="bank_transfer">Net Banking</option>
+                    <option value="cash">Cash</option>
+                </select>
+                <button type="submit">Record Payment</button>
+            </form>
+            <div class="table-section">
+                <h2>Payment History</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Receipt No.</th>
+                            <th>Policy ID</th>
+                            <th>Customer Name</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Payment Method</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payment-table-body"></tbody>
+                </table>
+                <!-- Receipt Display Area -->
+                <div id="receipt-panel" style="display: none;">
+                    <h2>PremiumCollect</h2>
+                    <h3>Payment Receipt</h3>
+                    <hr>
+                    <p>Receipt Number: <span id="receipt-number"></span></p>
+                    <p>Policy ID: <span id="receipt-policy-id"></span></p>
+                    <p>Customer Name: <span id="receipt-customer"></span></p>
+                    <p>Amount Paid: ₹<span id="receipt-amount"></span></p>
+                    <p>Payment Date: <span id="receipt-date"></span></p>
+                    <p>Payment Method: <span id="receipt-method"></span></p>
+                    <hr>
+                    <p>Thank you for your payment!</p>
+                    <button type="button" onclick="printReceipt()">Print Receipt</button>
+                    <button type="button" onclick="closeReceipt()">Close Receipt</button>
+                </div>
+            </div>
+        </div>
+        <div id="installments" class="page-section" style="display: none;">
+            <h2>Installment Tracking</h2>
+            <div class="table-section">
+                <h2>Installment Schedule</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Policy ID</th>
+                            <th>Customer Name</th>
+                            <th>Installment No.</th>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="installment-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+        <div id="reports" class="page-section" style="display:none;">
+            <h2>Reports</h2>
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Total Premium Expected</h3>
+                    <p id="report-total-premium">₹0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Amount Collected</h3>
+                    <p id="report-total-collected">₹0</p>
+                </div>
+                <div class="card">
+                    <h3>Outstanding Amount</h3>
+                    <p id="report-outstanding">₹0</p>
+                </div>
+            </div>
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Paid Installments</h3>
+                    <p id="report-paid-count">0</p>
+                </div>
+                <div class="card">
+                    <h3>Pending Installments</h3>
+                    <p id="report-pending-count">0</p>
+                </div>
+                <div class="card">
+                    <h3>Overdue Installments</h3>
+                    <p id="report-overdue-count">0</p>
+                </div>
+            </div>
+            <div class="report-table-container">
+                <h3>Collection by Policy Type</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Policy Type</th>
+                            <th>Total Policies</th>
+                            <th>Amount Collected</th>
+                        </tr>
+                    </thead>
+                    <tbody id="policy-type-report-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="edit-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>Edit Policy Holder</h2>
+            <form id="edit-policy-form">
+                <label>Customer Name</label>
+                <input type="text" id="edit-customerName" required>
+                <label>Email</label>
+                <input type="email" id="edit-email" placeholder="Enter email address"
+                        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                        title="Please enter a valid email address, such as user@gmail.com." required/>
+                <label>Phone Number</label>
+                <input type="tel" id="edit-phone" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}"
+                        title="Please enter exactly 10 digits." maxlength="10" required/>
+                <label>Policy Type</label>
+                <select id="edit-policyType" required>
+                    <option value="">Select policy type</option>
+                    <option value="Life Insurance">Life Insurance</option>
+                    <option value="Health Insurance">Health Insurance</option>
+                    <option value="Vehicle Insurance">Vehicle Insurance</option>
+                </select>
+                <button type="submit">Save Changes</button>
+                <button type="button" id="cancel-edit">Cancel</button>
+            </form>
+        </div>
+    </div>
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2 style="color: #dc2626;">Confirm Deletion</h2>
+            <p>Are you sure you want to delete<strong id="delete-customer-name"></strong>?</p>
+            <p>This action cannot be undone.</p>
+            <button type="button" id="confirm-delete-btn" class="delete-btn">Confirm Delete</button>
+            <button type="button" id="cancel-delete-btn">Cancel</button>
+        </div>
+    </div>
+    <div id="logout-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>Logged Out Successfully!</h2>
+            <p>You have been logged out of PremiumCollect.</p>
+            <button type="button" id="close-logout-modal">OK</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
