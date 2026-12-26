@@ -169,6 +169,7 @@ logoutButton.addEventListener("click", async function () {
     }finally {
         sessionStorage.removeItem("authToken");
         sessionStorage.removeItem("loggedInUser");
+        localStorage.removeItem("currentPage");
         document.getElementById("login-container").style.display = "flex";
         document.querySelector(".sidebar").style.display = "none";
         document.querySelector(".main-content").style.display = "none";
